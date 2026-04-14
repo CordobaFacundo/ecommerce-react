@@ -2,23 +2,21 @@ import { React, useState } from 'react'
 import { useCartContext } from '../../contexts/cartContext'
 import CartList from '../CartList/CartList'
 import { Link } from 'react-router-dom'
-import { addDoc, collection, doc, documentId, getDocs, getFirestore, query, updateDoc, where, writeBatch } from "firebase/firestore"
+import { addDoc, collection, documentId, getDocs, getFirestore, query, where, writeBatch } from 'firebase/firestore'
 import Form from '../Form/Form'
 import TyforBuying from '../TyforBuying/TyforBuying'
 import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
-
 function Cart() {
   const { cart, clearCart, totalPrice } = useCartContext()
   let tot = totalPrice()
-  const [orderId, setOrderId] = useState("")
+  const [orderId, setOrderId] = useState('')
   const [datos, setDatos] = useState({
     nombre: '',
     email: '',
     telefono: ''
   })
-
 
   const handleCallback = (childData) => {
     setDatos(childData)
@@ -41,24 +39,22 @@ function Cart() {
     })
 
     if (datos.nombre == '' && datos.email == '' && datos.telefono == '') {
-      toast.warning(`🚀 Formulario incompleto. `, {
-        position: "bottom-right",
+      toast.warning('🚀 Formulario incompleto. ', {
+        position: 'bottom-right',
         autoClose: 3000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
-      });
+      })
     } else {
       const db = getFirestore()
-      //Generar orden de compra
       const orderCollection = collection(db, 'orders')
       addDoc(orderCollection, orden)
         .then(resp => setOrderId(resp.id))
         .then(resp => console.log(resp.id))
 
-      //Actualizar stock
       const queryCollectionStock = collection(db, 'productos')
       const queryActulizarStock = await query(
         queryCollectionStock,
@@ -77,29 +73,27 @@ function Cart() {
   }
 
   return (
-    <div className='container'>
-      <h2 style={{ color: "white", textAling: "center" }}>Carrito</h2>
-      <div className='card' style={{ background: "none", border: "none", margin: "2%", color: "white" }} >
+    <div className='container tb-cart-container'>
+      <h2 className='mt-4 mb-3'>Carrito</h2>
+      <div className='card tb-cart-card p-3'>
         {
-          cart.length < 1 ?
-            <div>
-              <h5 scope="row" colspan="5" style={{ color: "white" }}>Tu carrito esta vacio!</h5>
-              <Link to={'/'}>
-                <button className="btn btn-primary">Volver al inicio</button>
-              </Link>
+          cart.length < 1
+            ? <div>
+              <h5 scope='row' colSpan='5'>Tu carrito esta vacio!</h5>
+              <Link to={'/'} className='btn tb-btn-primary'>Volver al inicio</Link>
               {orderId ? <TyforBuying orderId={orderId} /> : <></>}
             </div>
-            :
-            <div><h5>Tenes estos productos en tu carrito:</h5>
+            : <div>
+              <h5>Tenes estos productos en tu carrito:</h5>
               <div>
-                <table className="table" style={{ color: "white" }}>
+                <table className='table tb-table'>
                   <thead>
                     <tr>
-                      <th scope="col">Quitar</th>
-                      <th scope="col">Nombre</th>
-                      <th scope="col">Precio</th>
-                      <th scope="col">Cantidad</th>
-                      <th scope="col">Precio Tot</th>
+                      <th scope='col'>Quitar</th>
+                      <th scope='col'>Nombre</th>
+                      <th scope='col'>Precio</th>
+                      <th scope='col'>Cantidad</th>
+                      <th scope='col'>Precio Tot</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -110,11 +104,11 @@ function Cart() {
                 </table>
               </div>
               <div>
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: 'center' }}>
                   <h3>Total a pagar: ${tot}</h3>
-                  <button className='btn btn-danger' onClick={clearCart}>Vaciar carrito</button>
+                  <button className='btn tb-btn-danger' onClick={clearCart}>Vaciar carrito</button>
                   <Form inputCallback={handleCallback} />
-                  <button className='btn btn-primary' onClick={generarOrden} style={{ marginLeft: "25px" }}>Finalizar compra</button>
+                  <button className='btn tb-btn-primary ms-3' onClick={generarOrden}>Finalizar compra</button>
                 </div>
               </div>
             </div>

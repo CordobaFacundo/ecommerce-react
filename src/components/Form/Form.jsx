@@ -1,7 +1,6 @@
 import { React, useState } from 'react'
 
 function Form({ inputCallback }) {
-
     const [datos, setDatos] = useState({
         nombre: '',
         email: '',
@@ -21,36 +20,33 @@ function Form({ inputCallback }) {
     }
 
     return (
-        <div style={{ margin: "2%" }}>
+        <div style={{ margin: '2%' }}>
             <h3>Formulario de contacto:</h3>
             <form className='row' onSubmit={sendData}>
                 <div>
                     <input
-                        placeholder="Ingrese nombre"
-                        className="form-control"
-                        type="text"
-                        name="nombre"
+                        placeholder='Ingrese nombre'
+                        className='form-control tb-form-input'
+                        type='text'
+                        name='nombre'
                         onChange={handleInputChange}
-                        style={{ marginRight: "10px", width: "20%", display: "inline-table" }}
-                    ></input>
+                    />
 
                     <input
-                        placeholder="Ingrese email"
-                        className="form-control"
-                        type="email"
-                        name="email"
+                        placeholder='Ingrese email'
+                        className='form-control tb-form-input'
+                        type='email'
+                        name='email'
                         onChange={handleInputChange}
-                        style={{ marginRight: "10px", width: "20%", display: "inline-table" }}
-                    ></input>
+                    />
 
                     <input
-                        placeholder="Ingrese numero telefonico"
-                        className="form-control"
-                        type="number"
-                        name="telefono"
+                        placeholder='Ingrese numero telefonico'
+                        className='form-control tb-form-input'
+                        type='number'
+                        name='telefono'
                         onChange={handleInputChange}
-                        style={{ marginRight: "10px", width: "20%", display: "inline-table" }}
-                    ></input>
+                    />
                 </div>
             </form>
         </div>
