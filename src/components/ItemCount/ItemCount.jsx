@@ -1,11 +1,10 @@
 import React from 'react'
 import { useState } from 'react'
-import './ItemCount.css';
+import './ItemCount.css'
 import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
 function ItemCount({ stockTot, initial, onAdd }) {
-
     const [count, setCount] = useState(1)
     const [stock, setStock] = useState(stockTot)
 
@@ -18,20 +17,20 @@ function ItemCount({ stockTot, initial, onAdd }) {
             setStock(stock - count)
         } else {
             toast.error('No hay stock disponible :c', {
-                position: "bottom-right",
+                position: 'bottom-right',
                 autoClose: 5000,
                 hideProgressBar: false,
                 closeOnClick: true,
                 pauseOnHover: true,
                 draggable: true,
                 progress: undefined,
-                });
+            })
         }
     }
 
     return (
         <div>
-            <p style={{textAling: "center"}}>Disponible: {stock}</p>
+            <p className="tb-stock-text">Disponible: {stock}</p>
             <div className="input-group input-number-group">
                 <div className="input-group-button">
                     <span className="input-number-decrement" onClick={decrement}>-</span>
@@ -41,8 +40,8 @@ function ItemCount({ stockTot, initial, onAdd }) {
                     <span className="input-number-increment" onClick={increment}>+</span>
                 </div>
             </div>
-            <div style={{ textAlign: "center" }}>
-                <button type="button" className="btn btn-primary" onClick={agregar}>Agregar al carrito</button>
+            <div className="tb-count-action">
+                <button type="button" className="btn tb-btn-primary" onClick={agregar}>Agregar al carrito</button>
             </div>
         </div>
     )

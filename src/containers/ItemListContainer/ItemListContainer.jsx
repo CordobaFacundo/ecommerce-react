@@ -4,15 +4,13 @@ import { useParams } from 'react-router-dom'
 import './ItemListContainer.css'
 import ItemList from '../../components/ItemList/ItemList'
 import Loading from '../../components/Loading/Loading'
-import { collection, doc, getDoc, getDocs, getFirestore, limit, query, where } from 'firebase/firestore'
+import { collection, getDocs, getFirestore, query, where } from 'firebase/firestore'
 
 function ItemListContainer({ saludo }) {
-
   const [hamburguesas, setHamburguesas] = useState([])
   const [loading, setLoading] = useState(true)
   const { categoriaId } = useParams()
 
-  //Consulta productos a firebase
   useEffect(() => {
     const db = getFirestore()
     const queryCollection = collection(db, 'productos')
@@ -22,14 +20,16 @@ function ItemListContainer({ saludo }) {
       .then(data => setHamburguesas(data.docs.map(item => ({ id: item.id, ...item.data() }))))
       .catch(err => console.log(err))
       .finally(() => setLoading(false))
-
   }, [categoriaId])
 
   return (
     <div>
-      <h3 style={{ color: "white", backgroundColor: "#17202A", textAlign: "center" }}>{saludo}</h3>
+      <section className="tb-hero">
+        <h1 className="tb-hero-title">{saludo || 'Bienvenidos a TataBurger'}</h1>
+        <p className="tb-hero-subtitle">Sabor intenso, ingredientes frescos y burgers para todos los gustos.</p>
+      </section>
 
-      { loading ? <Loading /> : <ItemList hamburguesas={hamburguesas} /> }
+      {loading ? <Loading /> : <ItemList hamburguesas={hamburguesas} />}
     </div>
   )
 }

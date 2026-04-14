@@ -1,6 +1,5 @@
 import React from 'react'
-import { useCartContext } from '../../contexts/cartContext';
-
+import { useCartContext } from '../../contexts/cartContext'
 
 function CartList({ item }) {
     const { removeItem } = useCartContext()
@@ -8,7 +7,7 @@ function CartList({ item }) {
     return (
         <tr>
             <th scope="col">
-                <button className='btn btn-danger' onClick={e => removeItem(item.id)}>x</button>
+                <button className='btn tb-btn-danger' onClick={e => removeItem(item.id)}>x</button>
             </th>
             <th scope="col">{item.nombre}</th>
             <th scope="col">${item.precio}</th>

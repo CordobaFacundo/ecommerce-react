@@ -1,35 +1,26 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Nav from 'react-bootstrap/Nav'
 import { Link } from 'react-router-dom'
 import { useCartContext } from '../../contexts/cartContext'
 
 function CartWidget() {
-
     const { cart } = useCartContext()
-    let x=0
+    let x = 0
     for (let i = 0; i < cart.length; i++) {
-        x+=cart[i].cantidad
+        x += cart[i].cantidad
     }
 
     return (
-        <>
-            <Nav>
-                <Link to={'/Cart'} title="Carrito" className="navbar-nav ms-auto">
-
-                    <img src="https://cdn.pixabay.com/photo/2013/07/12/17/01/shopping-cart-151685_960_720.png" width="50px" alt="carrito" height="50px" className="nav-item nav-link">
-                    </img>
-                </Link>
-                <div>
-                    {
-                        x == 0 ?
-                            <></>
-                            :
-                            <span className="position-absolute top-50 start-200 translate-middle badge rounded-pill bg-danger">{x}</span>
-                    }
-                </div>
-            </Nav>
-
-        </>
+        <Nav>
+            <Link to={'/Cart'} title="Carrito" className="tb-cart-link">
+                <img
+                    src="https://cdn.pixabay.com/photo/2013/07/12/17/01/shopping-cart-151685_960_720.png"
+                    alt="carrito"
+                    className="tb-cart-icon"
+                />
+                {x === 0 ? null : <span className="badge rounded-pill tb-cart-badge">{x}</span>}
+            </Link>
+        </Nav>
     )
 }
 
