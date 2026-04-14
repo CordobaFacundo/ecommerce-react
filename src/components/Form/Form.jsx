@@ -1,60 +1,62 @@
-import { React, useState } from 'react'
+import { React, useState } from 'react';
 
 function Form({ inputCallback }) {
+  const [datos, setDatos] = useState({
+    nombre: '',
+    email: '',
+    telefono: '',
+  });
 
-    const [datos, setDatos] = useState({
-        nombre: '',
-        email: '',
-        telefono: ''
-    })
+  const handleInputChange = (e) => {
+    const updated = {
+      ...datos,
+      [e.target.name]: e.target.value,
+    };
 
-    const handleInputChange = (e) => {
-        setDatos({
-            ...datos,
-            [e.target.name]: e.target.value
-        })
-        inputCallback(datos)
-    }
+    setDatos(updated);
+    inputCallback(updated);
+  };
 
-    const sendData = (e) => {
-        e.preventDefault()
-    }
+  const sendData = (e) => {
+    e.preventDefault();
+  };
 
-    return (
-        <div style={{ margin: "2%" }}>
-            <h3>Formulario de contacto:</h3>
-            <form className='row' onSubmit={sendData}>
-                <div>
-                    <input
-                        placeholder="Ingrese nombre"
-                        className="form-control"
-                        type="text"
-                        name="nombre"
-                        onChange={handleInputChange}
-                        style={{ marginRight: "10px", width: "20%", display: "inline-table" }}
-                    ></input>
-
-                    <input
-                        placeholder="Ingrese email"
-                        className="form-control"
-                        type="email"
-                        name="email"
-                        onChange={handleInputChange}
-                        style={{ marginRight: "10px", width: "20%", display: "inline-table" }}
-                    ></input>
-
-                    <input
-                        placeholder="Ingrese numero telefonico"
-                        className="form-control"
-                        type="number"
-                        name="telefono"
-                        onChange={handleInputChange}
-                        style={{ marginRight: "10px", width: "20%", display: "inline-table" }}
-                    ></input>
-                </div>
-            </form>
+  return (
+    <div>
+      <h4 className='tb-form-title'>Datos de contacto</h4>
+      <form className='row g-2' onSubmit={sendData}>
+        <div className='col-12 col-md-4'>
+          <input
+            placeholder='Nombre y apellido'
+            className='form-control'
+            type='text'
+            name='nombre'
+            onChange={handleInputChange}
+          />
         </div>
-    )
+
+        <div className='col-12 col-md-4'>
+          <input
+            placeholder='Correo electrónico'
+            className='form-control'
+            type='email'
+            name='email'
+            onChange={handleInputChange}
+          />
+        </div>
+
+        <div className='col-12 col-md-4'>
+          <input
+            placeholder='Teléfono'
+            className='form-control'
+            type='number'
+            name='telefono'
+            onChange={handleInputChange}
+          />
+        </div>
+      </form>
+    </div>
+  );
 }
 
-export default Form
+export default Form;

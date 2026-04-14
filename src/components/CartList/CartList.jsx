@@ -1,21 +1,22 @@
-import React from 'react'
+import React from 'react';
 import { useCartContext } from '../../contexts/cartContext';
 
-
 function CartList({ item }) {
-    const { removeItem } = useCartContext()
+  const { removeItem } = useCartContext();
 
-    return (
-        <tr>
-            <th scope="col">
-                <button className='btn btn-danger' onClick={e => removeItem(item.id)}>x</button>
-            </th>
-            <th scope="col">{item.nombre}</th>
-            <th scope="col">${item.precio}</th>
-            <th scope="col">{item.cantidad}</th>
-            <th scope="col">${item.precio * item.cantidad}</th>
-        </tr>
-    )
+  return (
+    <tr>
+      <td>
+        <button className='btn btn-sm btn-outline-danger' onClick={() => removeItem(item.id)}>
+          ✕
+        </button>
+      </td>
+      <td className='fw-semibold'>{item.nombre}</td>
+      <td>${item.precio}</td>
+      <td>{item.cantidad}</td>
+      <td className='fw-semibold'>${item.precio * item.cantidad}</td>
+    </tr>
+  );
 }
 
-export default CartList
+export default CartList;
